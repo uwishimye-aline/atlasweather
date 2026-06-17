@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas — Weather Station</title>
+  <meta name="description" content="A multi-city weather dashboard built on the Open-Meteo API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to dashboard</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="eyebrow">Station report</p>
+      <h1>Atlas</h1>
+      <p class="tagline">Live readings from cities around the world, pulled straight from Open-Meteo.</p>
+
+      <form id="search-form" class="search" role="search">
+        <label for="search-input" class="visually-hidden">Search for a city to add</label>
+        <input id="search-input" type="text" placeholder="Add a city — try “Lagos” or “Osaka”" autocomplete="off" />
+        <div id="suggestions" class="suggestions-wrap"></div>
+      </form>
+    </div>
+  </header>
+
+  <section id="stats" class="stats" aria-label="Summary across tracked cities"></section>
+
+  <section class="controls">
+    <div class="filter-group" role="group" aria-label="Filter cities">
+      <button type="button" class="chip is-active" data-filter="all">All cities</button>
+      <button type="button" class="chip" data-filter="favorites">Favorites</button>
+    </div>
+    <button type="button" id="sort-btn" class="chip">Sort: Name</button>
+  </section>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <p>Weather and air-quality data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Built for the JavaScript course capstone.</p>
+  </footer>
+
+  <script type="module" src="/site/main.js"></script>
+</body>
+</html>
